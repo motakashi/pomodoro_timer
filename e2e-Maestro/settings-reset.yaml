@@ -1,0 +1,47 @@
+appId: motakashi.androidapp.pomodorotimer
+name: 設定値を変更してリセットできる
+---
+- launchApp
+- tapOn:
+    id: motakashi.androidapp.pomodorotimer:id/reset_button
+- assertVisible:
+    id: motakashi.androidapp.pomodorotimer:id/set_count
+    text: "4"
+- assertVisible:
+    id: motakashi.androidapp.pomodorotimer:id/break_minutes
+    text: "20"
+
+- tapOn:
+    id: motakashi.androidapp.pomodorotimer:id/set_increase
+- assertVisible:
+    id: motakashi.androidapp.pomodorotimer:id/set_count
+    text: "5"
+- tapOn:
+    id: motakashi.androidapp.pomodorotimer:id/set_decrease
+- tapOn:
+    id: motakashi.androidapp.pomodorotimer:id/set_decrease
+- assertVisible:
+    id: motakashi.androidapp.pomodorotimer:id/set_count
+    text: "3"
+
+- tapOn:
+    id: motakashi.androidapp.pomodorotimer:id/break_increase
+- assertVisible:
+    id: motakashi.androidapp.pomodorotimer:id/break_minutes
+    text: "21"
+- tapOn:
+    id: motakashi.androidapp.pomodorotimer:id/break_decrease
+- tapOn:
+    id: motakashi.androidapp.pomodorotimer:id/break_decrease
+- assertVisible:
+    id: motakashi.androidapp.pomodorotimer:id/break_minutes
+    text: "19"
+
+- tapOn:
+    id: motakashi.androidapp.pomodorotimer:id/reset_button
+- assertVisible:
+    id: motakashi.androidapp.pomodorotimer:id/set_count
+    text: "4"
+- assertVisible:
+    id: motakashi.androidapp.pomodorotimer:id/break_minutes
+    text: "20"

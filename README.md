@@ -64,3 +64,24 @@ appium --address 127.0.0.1 --port 4723
 テスト結果は `e2e/build/reports/tests/test/index.html` で確認できます。`--rerun-tasks` を付けることで、前回の結果を再利用せずに実行できます。Appium を使い終えたら、起動したターミナルで `Ctrl+C` を押して停止してください。
 
 ポート 4723 が使用中の場合は、例えば `appium --address 127.0.0.1 --port 4724` で起動し、Gradle コマンドに `-PappiumServerUrl=http://127.0.0.1:4724` を追加してください。
+
+## Maestro での Android E2E テスト
+
+[`e2e-Maestro/settings-reset.yaml`](e2e-Maestro/settings-reset.yaml) は、セット数と長い休憩時間を増減し、リセットで初期値に戻ることを確認するフローです。テスト中に設定値を変更するため、テスト用エミュレータを使用してください。
+
+1. [Maestro CLI の公式インストール手順](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli)に従ってセットアップし、`maestro --help` で起動を確認します。Windows で ZIP を使う場合は、展開先の `bin` を PATH に追加して PowerShell を開き直します。
+2. Android Studio の Device Manager でテスト用エミュレータを起動し、`adb devices` で対象が `device` として1台だけ表示されることを確認します。`adb` が見つからない場合は、Android SDK の `platform-tools` を PATH に追加してください。
+3. プロジェクトのルートからデバッグ版をインストールし、フローを実行します。
+
+| 操作 | Windows（PowerShell） | Linux |
+| --- | --- | --- |
+| デバッグ版をビルドしてインストール | `.\gradlew.bat :app:installDebug` | `./gradlew :app:installDebug` |
+| Maestro フローを実行 | `maestro test e2e-Maestro/settings-reset.yaml` | `maestro test e2e-Maestro/settings-reset.yaml` |
+
+テスト結果は Maestro を実行したターミナルに表示されます。
+
+手動実行方法
+```
+maestro test --format html --output maestro-report.html e2e-Maestro/settings-reset.yaml
+Invoke-Item .\maestro-report.html
+```
